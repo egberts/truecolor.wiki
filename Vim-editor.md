@@ -1,5 +1,7 @@
 There are four settings in Vimscript that needs to be added AND deleted:
 
+Vim 9 colorscheme has the primary responsibility of declaring the `&background` variable.
+
 Delete the following from your `/.vimrc`, et. al.
 
     set background=dark

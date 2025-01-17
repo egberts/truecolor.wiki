@@ -4,7 +4,7 @@ Delete the following from your `/.vimrc`, et. al.
 
     set background=dark
 
-Add the following to your `/.bashrc`:
+Add the following to your `/.vimrc`:
 
 ```vimscript
 " colorscheme should be responsible for the background setting variable
@@ -15,7 +15,7 @@ Add the following to your `/.bashrc`:
 if &t_RB is v:null
   " We want to know if we are unable to work with terminal emulator having
   " support for transparent background.
-  echom "Background is null"
+  echom "Transparent background is null"
 " else
 "   echom printf("Background is %s", &t_RB)
 endif

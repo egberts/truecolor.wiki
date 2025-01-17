@@ -57,7 +57,17 @@ endif
 "  Try not use `let background=dark`
 "  Do not use `set t_Co=` unless terminal is dumb
 "##############################################
-let background='dark'
+
+" VIM colors script file has the primary responsibility for 
+" the `&background` assignment, and not the `vimrc` file(s), 
+" and not the Vim syntax (`~/.vim/syntax/*`)
+"
+" If and only if you are NOT using a colorscheme (thus
+" not using any file in `vim/colors/*`, just `default`), 
+" then you would set the `let background='dark'`
+" or `let background='light'` below:
+
+"""" let background='dark'
 
 "##############################################
 "# Order of settings for any-bit Colors

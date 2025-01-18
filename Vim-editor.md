@@ -270,7 +270,7 @@ Copy the following script into Vim, save the file, then enter :so % to source th
     For a console or terminal Vim, enter the command :VimColorTest
     For gvim, enter the command :GvimColorTest
 
-```
+```vim
 " Color test: Save this file, then enter ':so %'
 " Then enter one of following commands:
 "   :VimColorTest    "(for console/terminal Vim)

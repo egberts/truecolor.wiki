@@ -249,3 +249,68 @@ else
   " `syntax on` or `syntax enable` MUST be done BEFORE `set background=`
   syntax on
 ```
+
+# Details
+
+## `$TERM`
+
+Setting $TERM in the shell profile is generally a bad idea, since you may wish to use different terminals. It is preferable to add it to .Xdefaults (or similar file read by X applications):
+
+XTerm*termName:         xterm-256color
+
+
+## `t_Co`
+
+Also, if the terminfo file is correct, there's no need to set 't_Co' in Vim. It will ask the terminal for that value. 
+
+## Saving Colors for Vimscripting
+
+Copy the following script into Vim, save the file, then enter :so % to source the script. Enter one of the following commands to create a color test script, and to execute that script:
+
+    For a console or terminal Vim, enter the command :VimColorTest
+    For gvim, enter the command :GvimColorTest
+
+```
+" Color test: Save this file, then enter ':so %'
+" Then enter one of following commands:
+"   :VimColorTest    "(for console/terminal Vim)
+"   :GvimColorTest   "(for GUI gvim)
+function! VimColorTest(outfile, fgend, bgend)
+  let result = []
+  for fg in range(a:fgend)
+    for bg in range(a:bgend)
+      let kw = printf('%-7s', printf('c_%d_%d', fg, bg))
+      let h = printf('hi %s ctermfg=%d ctermbg=%d', kw, fg, bg)
+      let s = printf('syn keyword %s %s', kw, kw)
+      call add(result, printf('%-32s | %s', h, s))
+    endfor
+  endfor
+  call writefile(result, a:outfile)
+  execute 'edit '.a:outfile
+  source %
+endfunction
+" Increase numbers in next line to see more colors.
+command! VimColorTest call VimColorTest('vim-color-test.tmp', 12, 16)
+
+function! GvimColorTest(outfile)
+  let result = []
+  for red in range(0, 255, 16)
+    for green in range(0, 255, 16)
+      for blue in range(0, 255, 16)
+        let kw = printf('%-13s', printf('c_%d_%d_%d', red, green, blue))
+        let fg = printf('#%02x%02x%02x', red, green, blue)
+        let bg = '#fafafa'
+        let h = printf('hi %s guifg=%s guibg=%s', kw, fg, bg)
+        let s = printf('syn keyword %s %s', kw, kw)
+        call add(result, printf('%s | %s', h, s))
+      endfor
+    endfor
+  endfor
+  call writefile(result, a:outfile)
+  execute 'edit '.a:outfile
+  source %
+endfunction
+command! GvimColorTest call GvimColorTest('gvim-color-test.tmp')
+```
+
+https://vim.fandom.com/wiki/View_all_colors_available_to_gvim
